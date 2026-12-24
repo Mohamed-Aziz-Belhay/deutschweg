@@ -1,0 +1,52 @@
+<div class="no-print">
+  <h1>📄 {{ 'course' | t }}</h1>
+  <div class="row">
+    @for (l of levels(); track l.id) {
+      <button [class.primary]="l.id === level()" [disabled]="l.locked" (click)="select(l.id)">{{ l.id }} {{ l.locked ? '🔒' : '' }}</button>
+    }
+  </div>
+  <p class="muted">{{ 'pdfHelp' | t }}</p>
+  <button class="primary" [disabled]="!course()" (click)="download()">⬇ {{ 'downloadPdf' | t }}</button>
+  @if (error()) { <p class="bad" role="alert">{{ error() }}</p> }
+</div>
+
+@if (course(); as c) {
+  <article class="card sheet">
+    <h2 class="cover">DeutschWeg · {{ level() }}</h2>
+
+    <h2>{{ 'grammar' | t }}</h2>
+    @for (g of c.grammar; track g.id) {
+      <section>
+        <h3>{{ title(g) }}</h3>
+        <p>{{ g.explain[i18n.content()] }}</p>
+        <ul>@for (e of g.examples; track e) { <li lang="de" dir="ltr">{{ e }}</li> }</ul>
+      </section>
+    }
+
+    <h2>{{ 'vocab' | t }} ({{ c.vocab.length }})</h2>
+    <table>
+      <tbody>
+        @for (w of c.vocab; track w.de) { <tr><td lang="de" dir="ltr"><b>{{ w.de }}</b></td><td>{{ i18n.meaning(w) }}</td></tr> }
+      </tbody>
+    </table>
+
+    <h2>Lesen</h2>
+    @for (it of c.lesen; track it.id) {
+      <section lang="de" dir="ltr">
+        <h3>{{ title(it) }}</h3>
+        <p class="pre">{{ it.text }}</p>
+        <ol>@for (q of it.questions; track $index) { <li>{{ q.q }} <span class="muted">({{ q.options.join(' / ') }})</span></li> }</ol>
+      </section>
+    }
+
+    <h2>{{ 'phrases' | t }}</h2>
+    @for (it of phrases(c); track it.id) {
+      <section lang="de" dir="ltr">
+        <h3>{{ title(it) }}</h3>
+        <ul>@for (p of it.phrases; track p) { <li>{{ p }}</li> }</ul>
+      </section>
+    }
+
+    <p class="muted sign">{{ 'madeBy' | t }} Mohamed Aziz Belhay · © DeutschWeg</p>
+  </article>
+}

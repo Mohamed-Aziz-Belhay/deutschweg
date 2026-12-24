@@ -1,0 +1,3 @@
+h2 { font-size: 1.2rem; margin-top: 1rem; }
+.danger { border-color: var(--bad); }
+.confirm { background: var(--bad); border-color: var(--bad); color: #fff; }

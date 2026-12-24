@@ -60,3 +60,12 @@ button.auth-link { border: 0; background: none; padding: 0 .2rem; color: var(--b
 
 /* Tunisien : le texte allemand garde son sens de lecture dans la page de droite à gauche. */
 :root[dir="rtl"] :is(p, li, h1, h2, h3, legend, b, span, a, button, .option, input, textarea) { unicode-bidi: plaintext; }
+
+/* Impression et PDF : seulement le contenu, toujours en clair. */
+@media print {
+  :root, :root[data-theme="dark"] { --bg: #fff; --surface: #fff; --ink: #111; --muted: #444; --line: #bbb; --brand: #3b3fd8; }
+  app-root > header, app-root > footer, app-chat, .no-print { display: none !important; }
+  main { max-width: none; padding: 0; }
+  body { font-size: 12px; }
+  @page { margin: 15mm; }
+}

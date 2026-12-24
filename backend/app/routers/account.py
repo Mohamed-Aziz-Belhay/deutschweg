@@ -2,13 +2,13 @@ from datetime import date, timedelta
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request
 from pydantic import BaseModel, Field, field_validator
-from sqlalchemy import select
+from sqlalchemy import delete, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from ..config import APP_URL
 from ..content import ORDER
-from ..db import Attempt, User, get_db, now
+from ..db import Attempt, Card, User, get_db, now
 from ..mail import send_reset
 from ..security import (create_reset_token, create_token, current_user, hash_password, rate_limit,
                         read_reset_token, verify_password)
@@ -102,6 +102,22 @@ def reset(body: Reset, db: Session = Depends(get_db)):
 @router.get("/me")
 def me(user: User = Depends(current_user)):
     return profile(user)
+
+
+class DeleteAccount(BaseModel):
+    password: str = Field(max_length=128)
+
+
+@router.post("/me/delete", status_code=204)
+def delete_account(body: DeleteAccount, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    """Removes the account and everything linked to it. The password is asked again."""
+    rate_limit(f"delete:{user.id}", 5)
+    if not verify_password(body.password, user.password_hash):
+        raise HTTPException(403, "Wrong password")
+    for model in (Attempt, Card):
+        db.execute(delete(model).where(model.user_id == user.id))
+    db.execute(delete(User).where(User.id == user.id))
+    db.commit()
 
 
 @router.put("/me/goal")

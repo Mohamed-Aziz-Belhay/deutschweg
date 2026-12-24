@@ -8,9 +8,11 @@ os.environ["LLM_API_KEY"] = ""
 import httpx
 import pytest
 from fastapi.testclient import TestClient
+from sqlalchemy import select
 
 from app.content import LEVELS, PLACEMENT
 from app import ai, mail, security
+from app.db import Attempt, Card, SessionLocal, User
 from app.main import app
 
 
@@ -44,7 +46,7 @@ def test_content_is_consistent():
 
 
 def test_tunisian_vocabulary():
-    assert all(w["tn"] for w in LEVELS["A1"]["vocab"])
+    assert all(w["tn"] for level in LEVELS.values() for w in level["vocab"])
 
 
 def test_auth_and_hidden_answers(client):
@@ -209,6 +211,22 @@ def test_translation_prefers_llm(client, monkeypatch):
     fake_provider(monkeypatch, lambda req: httpx.Response(200, json={"choices": [{"message": {"content": "das Haus"}}]}))
     r = client.post("/api/translate", headers=h, json={"text": "maison", "source": "fr", "target": "de"})
     assert r.json() == {"translation": "das Haus", "provider": "AI"}
+
+
+def test_delete_account(client):
+    h = signup(client, "bye@x.tn")
+    client.post("/api/placement", headers=h, json={"answers": [x["answer"] for x in PLACEMENT]})
+    client.post("/api/cards", headers=h, json={"de": "der Hund", "meaning": "le chien"})
+    other = signup(client, "stay@x.tn")
+    assert client.post("/api/me/delete", headers=h, json={"password": "wrong"}).status_code == 403
+    assert client.post("/api/me/delete", headers=h, json={"password": "password123"}).status_code == 204
+    assert client.get("/api/me", headers=h).status_code == 401
+    assert client.get("/api/me", headers=other).status_code == 200
+    with SessionLocal() as db:
+        assert not db.scalar(select(User).where(User.email == "bye@x.tn"))
+        ids = [u.id for u in db.scalars(select(User))]
+        assert all(a.user_id in ids for a in db.scalars(select(Attempt)))
+        assert all(c.user_id in ids for c in db.scalars(select(Card)))
 
 
 def test_reset_email_request(monkeypatch):

@@ -1,0 +1,27 @@
+<h1>🔒 {{ 'privacy' | t }}</h1>
+<article class="card">
+  @for (b of text[i18n.lang()]; track b.title) {
+    <h2>{{ b.title }}</h2>
+    <ul>@for (line of b.lines; track line) { <li>{{ line }}</li> }</ul>
+  }
+</article>
+
+@if (auth.token()) {
+  <section class="card danger">
+    <h2>{{ 'deleteAccount' | t }}</h2>
+    <p>{{ 'deleteWarn' | t }}</p>
+    @if (!confirming()) {
+      <button (click)="confirming.set(true)">{{ 'deleteAccount' | t }}</button>
+    } @else {
+      <form (ngSubmit)="remove()">
+        <app-field icon="lock" name="password" type="password" autocomplete="current-password" [maxlength]="128"
+          [label]="'password' | t" [placeholder]="'passwordPh' | t" [(value)]="password" />
+        @if (error()) { <p class="bad" role="alert">{{ error() }}</p> }
+        <div class="row" style="margin-top:1rem">
+          <button class="confirm" [disabled]="busy() || !password()">{{ 'confirmDelete' | t }}</button>
+          <button type="button" (click)="confirming.set(false)">{{ 'back' | t }}</button>
+        </div>
+      </form>
+    }
+  </section>
+}

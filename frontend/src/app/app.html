@@ -11,5 +11,5 @@
   @else { <a class="btn primary" routerLink="/login">{{ 'login' | t }}</a> }
 </header>
 <main><router-outlet /></main>
-<footer>{{ 'madeBy' | t }} <b>Mohamed Aziz Belhay</b> · © {{ year }} {{ 'rights' | t }}</footer>
+<footer>{{ 'madeBy' | t }} <b>Mohamed Aziz Belhay</b> · © {{ year }} {{ 'rights' | t }} · <a routerLink="/privacy">{{ 'privacy' | t }}</a></footer>
 @if (auth.token()) { <app-chat /> }
