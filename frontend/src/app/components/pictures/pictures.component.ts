@@ -35,6 +35,10 @@ export class Pictures implements OnDestroy {
     this.score.set(0); this.asked.set(0); this.feedback.set(null); this.selected.set(null);
   }
 
+  /** Sur une grille, le numéro est dans le coin pour ne pas cacher l'élément. */
+  pinX(p: Part) { return p.color || p.emoji ? p.x - 30 : p.x; }
+  pinY(p: Part) { return p.color || p.emoji ? p.y - 28 : p.y; }
+
   tap(part: Part) {
     if (!this.quiz()) { this.selected.set(part); speak(part.de); return; }
     const target = this.queue()[0];

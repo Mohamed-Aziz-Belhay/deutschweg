@@ -1,7 +1,12 @@
-export interface Part { de: string; fr: string; tn: string; x: number; y: number }
-export interface Topic { id: 'body' | 'face' | 'house' | 'clothes' | 'bike'; title: string; box: string; parts: Part[] }
+/** emoji ou color : l'élément est dessiné à la position (x, y) ; sinon x, y est le numéro sur le dessin. */
+export interface Part { de: string; fr: string; tn: string; x: number; y: number; emoji?: string; color?: string }
+export interface Topic { id: 'body' | 'face' | 'house' | 'clothes' | 'bike' | 'bedroom' | 'living' | 'kitchen' | 'bathroom' | 'colors' | 'animals' | 'transport'; title: string; box: string; parts: Part[] }
 
 const p = (de: string, fr: string, tn: string, x: number, y: number): Part => ({ de, fr, tn, x, y });
+
+/** Place les éléments en grille de 3 colonnes. */
+const grid = (rows: [string, string, string, string][], kind: 'emoji' | 'color'): Part[] =>
+  rows.map(([de, fr, tn, value], i) => ({ de, fr, tn, x: 50 + (i % 3) * 100, y: 50 + Math.floor(i / 3) * 95, [kind]: value }));
 
 export const TOPICS: Topic[] = [
   { id: 'body', title: 'Die Körperteile', box: '0 0 300 420', parts: [
@@ -32,4 +37,41 @@ export const TOPICS: Topic[] = [
     p('die Lampe', 'la lampe', 'الضو', 236, 96), p('der Rahmen', 'le cadre', 'الكادر', 165, 90), p('die Kette', 'la chaîne', 'السلسلة', 104, 170),
     p('das Pedal', 'la pédale', 'البيدال', 142, 186), p('das Rad', 'la roue', 'العجلة', 230, 160), p('der Reifen', 'le pneu', 'البنو', 31, 122),
   ] },
+  { id: 'bedroom', title: 'Das Schlafzimmer', box: '0 0 300 260', parts: [
+    p('das Bett', 'le lit', 'الفرش', 130, 209), p('das Kissen', "l'oreiller", 'المخدّة', 70, 156), p('die Decke', 'la couverture', 'الغطا', 165, 164),
+    p('der Schrank', "l'armoire", 'الخزانة', 255, 130), p('der Nachttisch', 'la table de nuit', 'طاولة الفرش', 24, 196),
+    p('die Lampe', 'la lampe', 'الضو', 24, 140), p('das Fenster', 'la fenêtre', 'الشبّاك', 125, 70), p('der Teppich', 'le tapis', 'الزربية', 190, 240),
+  ] },
+  { id: 'living', title: 'Das Wohnzimmer', box: '0 0 300 260', parts: [
+    p('das Sofa', 'le canapé', 'الفوتاي الكبير', 80, 160), p('der Sessel', 'le fauteuil', 'الفوتاي', 262, 170), p('der Tisch', 'la table', 'الطاولة', 110, 212),
+    p('der Fernseher', 'la télévision', 'التلفزة', 200, 130), p('das Regal', "l'étagère", 'الرفّ', 236, 56), p('das Bild', 'le tableau', 'التصويرة', 80, 60),
+    p('die Lampe', 'la lampe', 'الضو', 150, 40), p('der Teppich', 'le tapis', 'الزربية', 215, 240),
+  ] },
+  { id: 'kitchen', title: 'Die Küche', box: '0 0 300 260', parts: [
+    p('der Kühlschrank', 'le réfrigérateur', 'الفريجيدار', 40, 120), p('der Herd', 'la cuisinière', 'الكوزينيار', 112, 134), p('der Backofen', 'le four', 'الفور', 112, 184),
+    p('die Spüle', "l'évier", 'اللافابو متاع الكوجينة', 180, 134), p('der Schrank', 'le placard', 'الخزانة', 180, 45), p('der Topf', 'la casserole', 'الطنجرة', 100, 108),
+    p('der Tisch', 'la table', 'الطاولة', 253, 178), p('der Stuhl', 'la chaise', 'الكرسي', 232, 224),
+  ] },
+  { id: 'bathroom', title: 'Das Badezimmer', box: '0 0 300 260', parts: [
+    p('die Badewanne', 'la baignoire', 'البانو', 70, 190), p('die Dusche', 'la douche', 'الدوش', 40, 62), p('das Waschbecken', 'le lavabo', 'اللافابو', 170, 146),
+    p('der Spiegel', 'le miroir', 'المرايا', 170, 72), p('die Toilette', 'les toilettes', 'بيت الراحة', 254, 190), p('das Handtuch', 'la serviette', 'المنشفة', 254, 86),
+  ] },
+  { id: 'colors', title: 'Die Farben', box: '0 0 300 390', parts: grid([
+    ['rot', 'rouge', 'أحمر', '#e03131'], ['blau', 'bleu', 'أزرق', '#1c64d9'], ['grün', 'vert', 'أخضر', '#2f9e44'],
+    ['gelb', 'jaune', 'أصفر', '#ffd43b'], ['orange', 'orange', 'برتقالي', '#f76707'], ['lila', 'violet', 'بنفسجي', '#7048e8'],
+    ['rosa', 'rose', 'روز', '#f783ac'], ['schwarz', 'noir', 'أكحل', '#111111'], ['weiß', 'blanc', 'أبيض', '#ffffff'],
+    ['braun', 'marron', 'بنّي', '#8d5524'], ['grau', 'gris', 'رمادي', '#909296'], ['beige', 'beige', 'بيج', '#e8d3a8'],
+  ], 'color') },
+  { id: 'animals', title: 'Die Tiere', box: '0 0 300 390', parts: grid([
+    ['der Hund', 'le chien', 'الكلب', '🐕'], ['die Katze', 'le chat', 'القطّوس', '🐈'], ['das Pferd', 'le cheval', 'الحصان', '🐎'],
+    ['die Kuh', 'la vache', 'البقرة', '🐄'], ['das Schaf', 'le mouton', 'العلّوش', '🐑'], ['der Vogel', "l'oiseau", 'العصفور', '🐦'],
+    ['der Fisch', 'le poisson', 'الحوتة', '🐟'], ['der Löwe', 'le lion', 'السبع', '🦁'], ['der Elefant', "l'éléphant", 'الفيل', '🐘'],
+    ['das Kamel', 'le chameau', 'الجمل', '🐫'], ['das Huhn', 'la poule', 'الدجاجة', '🐔'], ['die Maus', 'la souris', 'الفار', '🐁'],
+  ], 'emoji') },
+  { id: 'transport', title: 'Die Verkehrsmittel', box: '0 0 300 390', parts: grid([
+    ['das Auto', 'la voiture', 'الكرهبة', '🚗'], ['der Bus', 'le bus', 'الكار', '🚌'], ['der Zug', 'le train', 'التران', '🚆'],
+    ['die U-Bahn', 'le métro', 'الميترو', '🚇'], ['die Straßenbahn', 'le tramway', 'الترامواي', '🚊'], ['das Taxi', 'le taxi', 'التاكسي', '🚕'],
+    ['das Flugzeug', "l'avion", 'الطيّارة', '✈️'], ['das Schiff', 'le bateau', 'البابور', '🚢'], ['das Fahrrad', 'le vélo', 'البسكلات', '🚲'],
+    ['das Motorrad', 'la moto', 'الموتور', '🏍️'], ['der Lastwagen', 'le camion', 'الكميونة', '🚚'], ['der Hubschrauber', "l'hélicoptère", 'المروحية', '🚁'],
+  ], 'emoji') },
 ];

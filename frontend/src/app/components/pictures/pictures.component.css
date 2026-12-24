@@ -17,3 +17,7 @@ svg { width: 100%; max-height: 70vh; direction: ltr; }
 .list { padding-inline-start: 2.6rem; text-align: start; }
 .list li { margin: .35rem 0; }
 .list button { width: 100%; display: flex; justify-content: space-between; gap: .6rem; text-align: start; }
+.floor { fill: #d9b98c; }
+.pin .swatch { fill: var(--bg); stroke: var(--line); stroke-width: 2; }
+.pin.on .swatch { stroke: var(--sun); stroke-width: 5; }
+.pin .emoji { font-size: 50px; fill: var(--ink); }

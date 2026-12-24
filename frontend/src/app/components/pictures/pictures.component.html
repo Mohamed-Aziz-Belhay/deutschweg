@@ -71,6 +71,45 @@
             <svg:path class="shoe" d="M28 340h30v16l18 8v10H28ZM84 340h30v16l18 8v10H84Z" />
             <svg:path class="white" d="M190 320h22v35l14 12q4 12-10 12l-26-16ZM234 320h22v35l14 12q4 12-10 12l-26-16Z" />
           }
+          @case ('bedroom') {
+            <svg:path class="wall" d="M0 0h300v215H0Z" /><svg:path class="floor" d="M0 215h300v45H0Z" />
+            <svg:rect class="glass" x="90" y="35" width="70" height="70" /><svg:path d="M125 35v70M90 70h70" />
+            <svg:ellipse class="lips" cx="190" cy="240" rx="70" ry="14" />
+            <svg:path class="hair" d="M44 130h12v90H44Z" /><svg:path class="white" d="M56 165h150v38H56Z" /><svg:path class="hair" d="M56 203h150v14H56ZM62 217v10M200 217v10" />
+            <svg:rect class="white" x="58" y="148" width="40" height="17" rx="6" /><svg:path class="pants" d="M108 158h98v45h-98Z" />
+            <svg:path class="hair" d="M8 185h34v35H8Z" /><svg:path d="M25 185v-33" /><svg:path class="lamp" d="M14 152l5-24h12l5 24Z" />
+            <svg:path class="hair" d="M224 50h66v170h-66Z" /><svg:path d="M257 50v170M250 130v14M264 130v14" />
+          }
+          @case ('living') {
+            <svg:path class="wall" d="M0 0h300v210H0Z" /><svg:path class="floor" d="M0 210h300v50H0Z" />
+            <svg:ellipse class="lips" cx="150" cy="232" rx="100" ry="22" />
+            <svg:rect class="white" x="52" y="35" width="56" height="50" /><svg:path class="grass" d="M58 79l16-24 12 14 8-8 8 18Z" />
+            <svg:path d="M150 0v28" /><svg:path class="lamp" d="M134 48l8-20h16l8 20Z" />
+            <svg:path class="hair" d="M205 68h80v6h-80Z" /><svg:path class="shirt" d="M212 68V44h9v24ZM225 68V48h9v20ZM262 68V46h9v22Z" />
+            <svg:rect class="shoe" x="168" y="102" width="68" height="46" rx="4" /><svg:path class="hair" d="M170 160h64v35h-64Z" /><svg:path d="M202 148v12" />
+            <svg:path class="pants" d="M20 140h120v30H20ZM12 165h136v30H12Z" /><svg:path d="M24 195v10M136 195v10M80 140v30" />
+            <svg:path class="shirt" d="M242 148h40v32h-40ZM236 175h52v24h-52Z" /><svg:path d="M242 199v8M282 199v8" />
+            <svg:path class="hair" d="M75 205h70v9H75Z" /><svg:path d="M82 214v22M138 214v22" />
+          }
+          @case ('kitchen') {
+            <svg:path class="wall" d="M0 0h300v220H0Z" /><svg:path class="floor" d="M0 220h300v40H0Z" />
+            <svg:path class="white" d="M15 60h52v160H15Z" /><svg:path d="M15 110h52M58 80v18M58 122v24" />
+            <svg:path class="hair" d="M145 20h72v55h-72Z" /><svg:path d="M181 20v55M174 45v10M188 45v10" />
+            <svg:path class="white" d="M80 130h65v90H80Z" /><svg:rect class="shoe" x="88" y="160" width="49" height="42" />
+            <svg:path class="roof" d="M84 112h34v18H84Z" /><svg:path d="M84 117h-8M118 117h8" />
+            <svg:path class="hair" d="M145 130h70v90h-70Z" /><svg:path class="glass" d="M157 130h46v12h-46Z" /><svg:path d="M180 130v-16h12M180 142v78" />
+            <svg:path class="shirt" d="M222 172h70v10h-70Z" /><svg:path d="M230 182v45M284 182v45" />
+            <svg:path class="pants" d="M214 185h7v30h24v7h-31Z" /><svg:path d="M217 222v24M242 222v24" />
+          }
+          @case ('bathroom') {
+            <svg:path class="wall" d="M0 0h300v215H0Z" /><svg:path class="floor" d="M0 215h300v45H0Z" />
+            <svg:path d="M14 180V30h26v12" /><svg:path class="pants" d="M30 42h20l4 10H26Z" /><svg:path d="M32 58l-3 12M40 58v14M48 58l3 12" />
+            <svg:path class="white" d="M10 170h130q0 45-30 45H40q-30 0-30-45Z" /><svg:path d="M36 215v10M114 215v10" />
+            <svg:ellipse class="glass" cx="170" cy="72" rx="28" ry="36" />
+            <svg:path class="white" d="M142 135h56q0 24-28 24t-28-24Z" /><svg:path d="M162 159v56M178 159v56M170 135v-14h10" />
+            <svg:path d="M232 60h44" /><svg:path class="lips" d="M238 60h32v55h-32Z" />
+            <svg:path class="white" d="M262 130h26v50h-26ZM228 180h60q-2 24-26 26v14h-20v-16q-14-6-14-24Z" />
+          }
           @case ('bike') {
             <svg:circle class="tire" cx="70" cy="160" r="55" /><svg:circle class="tire" cx="230" cy="160" r="55" />
             <svg:circle cx="70" cy="160" r="47" /><svg:circle cx="230" cy="160" r="47" />
@@ -86,8 +125,13 @@
       @for (part of topic().parts; track part.de; let i = $index) {
         <g class="pin" [class.on]="selected() === part" role="button" tabindex="0" [attr.aria-label]="quiz() ? i + 1 : part.de"
           (click)="tap(part)" (keydown.enter)="tap(part)">
-          <svg:circle [attr.cx]="part.x" [attr.cy]="part.y" r="11" />
-          <svg:text [attr.x]="part.x" [attr.y]="part.y + 4">{{ i + 1 }}</svg:text>
+          @if (part.color) { <svg:rect class="swatch" [attr.x]="part.x - 40" [attr.y]="part.y - 38" width="80" height="76" rx="14" [style.fill]="part.color" /> }
+          @if (part.emoji) {
+            <svg:rect class="swatch" [attr.x]="part.x - 44" [attr.y]="part.y - 42" width="88" height="84" rx="14" />
+            <svg:text class="emoji" [attr.x]="part.x" [attr.y]="part.y + 18">{{ part.emoji }}</svg:text>
+          }
+          <svg:circle [attr.cx]="pinX(part)" [attr.cy]="pinY(part)" r="11" />
+          <svg:text [attr.x]="pinX(part)" [attr.y]="pinY(part) + 4">{{ i + 1 }}</svg:text>
         </g>
       }
     </svg>
