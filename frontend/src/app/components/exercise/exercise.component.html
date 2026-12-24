@@ -3,7 +3,7 @@
   <article class="card">
     <h2>{{ title(it) }}</h2>
     @if (skill() === 'grammar') {
-      <p>{{ it.explain[i18n.lang()] }}</p>
+      <p>{{ it.explain[i18n.content()] }}</p>
       <ul>@for (e of it.examples; track e) { <li lang="de">{{ e }}</li> }</ul>
     }
     @if (skill() === 'lesen') { <p class="pre" lang="de">{{ it.text }}</p> }

@@ -25,7 +25,7 @@ export class Learn {
       this.select(saved?.id ?? 'A1');
     });
   }
-  title(item: Item) { return typeof item.title === 'string' ? item.title : item.title[this.i18n.lang()]; }
+  title(item: Item) { return typeof item.title === 'string' ? item.title : item.title[this.i18n.content()]; }
   select(id: string) {
     this.level.set(id);
     write('level', id);

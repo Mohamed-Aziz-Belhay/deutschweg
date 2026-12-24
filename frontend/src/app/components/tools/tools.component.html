@@ -2,9 +2,9 @@
 <form class="card" (ngSubmit)="translate()">
   <h2>{{ 'translate' | t }}</h2>
   <div class="row" style="flex-wrap:nowrap">
-    <select name="source" aria-label="Source" [(ngModel)]="source">@for (l of langs; track l) { <option [value]="l">{{ l.toUpperCase() }}</option> }</select>
+    <select name="source" aria-label="Source" [(ngModel)]="source">@for (l of langs; track l) { <option [value]="l">{{ names[l] }}</option> }</select>
     <button type="button" (click)="swap()" aria-label="Swap">⇄</button>
-    <select name="target" aria-label="Target" [(ngModel)]="target">@for (l of langs; track l) { <option [value]="l">{{ l.toUpperCase() }}</option> }</select>
+    <select name="target" aria-label="Target" [(ngModel)]="target">@for (l of langs; track l) { <option [value]="l">{{ names[l] }}</option> }</select>
   </div>
   <textarea name="text" rows="3" maxlength="450" aria-label="Text" [(ngModel)]="text" style="margin:.6rem 0"></textarea>
   <button class="primary" [disabled]="!text.trim() || source === target">{{ 'translate' | t }}</button>

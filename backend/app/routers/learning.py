@@ -20,7 +20,7 @@ class Answers(BaseModel):
 class OpenAnswer(BaseModel):
     text: str = Field(default="", max_length=3000)
     self_percent: int | None = Field(default=None, ge=0, le=100)
-    lang: str = Field(default="fr", pattern="^(fr|en)$")
+    lang: str = Field(default="fr", pattern="^(fr|en|tn)$")
 
 
 class MockSubmit(BaseModel):

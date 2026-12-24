@@ -11,7 +11,8 @@ import { I18n, T } from '../../core/i18n';
 export class Tools {
   private api = inject(Api);
   private i18n = inject(I18n);
-  langs = ['de', 'fr', 'en', 'ar'];
+  langs = ['de', 'fr', 'en', 'ar', 'tn'];
+  names: Record<string, string> = { de: 'Deutsch', fr: 'Français', en: 'English', ar: 'العربية', tn: 'تونسي (TN)' };
   source = 'de'; target = 'fr'; text = ''; long = '';
   translation = signal(''); provider = signal(''); translateError = signal('');
   summary = signal(''); summaryError = signal(''); busy = signal(false);

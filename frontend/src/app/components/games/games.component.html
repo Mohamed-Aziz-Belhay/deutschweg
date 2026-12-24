@@ -1,0 +1,47 @@
+<h1>🎮 {{ 'games' | t }}</h1>
+<div class="row">
+  @for (l of levels(); track l.id) {
+    <button [class.primary]="l.id === level()" [disabled]="l.locked" (click)="selectLevel(l.id)">{{ l.id }} {{ l.locked ? '🔒' : '' }}</button>
+  }
+</div>
+<div class="row" style="margin:.8rem 0 1rem">
+  @for (g of games; track g) { <button [class.primary]="g === game()" [attr.aria-pressed]="g === game()" (click)="choose(g)">{{ g | t }}</button> }
+</div>
+
+<section class="card play">
+  @if (game() === 'memoryGame') {
+    <p class="muted">{{ 'moves' | t }} : {{ moves() }} · {{ found().length }}/{{ tiles().length / 2 }}</p>
+    <div class="memory">
+      @for (t of tiles(); track t.id) {
+        <button class="tile" [class.open]="visible(t)" [class.done]="found().includes(t.pair)" (click)="flip(t)">{{ visible(t) ? t.text : '?' }}</button>
+      }
+    </div>
+    @if (tiles().length && found().length === tiles().length / 2) { <p class="ok" role="status"><b>🎉 {{ 'correct' | t }}</b></p> }
+    <button (click)="start()">{{ 'newGame' | t }}</button>
+  } @else if (current(); as w) {
+    <p class="muted">{{ index() + 1 }}/{{ queue().length }} · {{ 'score' | t }} : {{ score() }}</p>
+    @if (game() === 'artikelGame') {
+      <p class="word" lang="de">___ {{ bare(w) }}</p>
+      <p class="muted">{{ w[i18n.content()] }}</p>
+      <div class="row center" dir="ltr">
+        @for (a of articles; track a) { <button class="big" [disabled]="answer() !== null" (click)="guessArticle(a)">{{ a }}</button> }
+      </div>
+    } @else {
+      <p class="muted">{{ w[i18n.content()] }}</p>
+      <p class="word" lang="de">{{ typed() || '…' }}</p>
+      <div class="row center" dir="ltr">
+        @for (letter of letters(); track $index; let i = $index) {
+          <button class="big" [disabled]="picked().includes(i) || answer() !== null" (click)="pickLetter(i)">{{ letter }}</button>
+        }
+      </div>
+      @if (answer() === null) { <button (click)="clear()">{{ 'clear' | t }}</button> }
+    }
+    @if (answer() !== null) {
+      <p [class]="answer() ? 'ok' : 'bad'" role="status"><b>{{ (answer() ? 'correct' : 'wrong') | t }}</b>&ngsp;<span lang="de">{{ w.de }}</span></p>
+      <button class="primary" (click)="next()">{{ 'next' | t }} →</button>
+    }
+  } @else if (queue().length) {
+    <p class="word">🏆 {{ score() }}/{{ queue().length }}</p>
+    <button class="primary" (click)="start()">{{ 'newGame' | t }}</button>
+  }
+</section>

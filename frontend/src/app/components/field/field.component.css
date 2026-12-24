@@ -1,17 +1,17 @@
 :host { display: block; }
 .field { position: relative; margin-top: 1.25rem; }
-input { height: 56px; padding: 0 1rem 0 3rem; border-width: 1.5px; border-radius: 14px; transition: border-color .2s, box-shadow .2s; }
-input.with-eye { padding-right: 3.4rem; }
+input { height: 56px; padding-block: 0; padding-inline: 3rem 1rem; border-width: 1.5px; border-radius: 14px; transition: border-color .2s, box-shadow .2s; }
+input.with-eye { padding-inline-end: 3.4rem; }
 input::placeholder { color: transparent; transition: color .2s; }
 input:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 20%, transparent); }
 input:focus::placeholder { color: var(--muted); }
 /* Le label est posé dans le champ, puis monte sur le contour au clic ou quand le champ est rempli. */
-label { position: absolute; left: 3rem; top: 50%; transform: translateY(-50%); margin: 0; padding: 0 .4rem; color: var(--muted); border-radius: 6px; pointer-events: none; white-space: nowrap; transition: all .2s; }
-input:focus ~ label, input:not(:placeholder-shown) ~ label { top: 0; left: .8rem; font-size: .8rem; font-weight: 700; background: var(--surface); color: var(--brand); }
-input:autofill ~ label { top: 0; left: .8rem; font-size: .8rem; font-weight: 700; background: var(--surface); color: var(--brand); }
+label { position: absolute; inset-inline-start: 3rem; top: 50%; transform: translateY(-50%); margin: 0; padding: 0 .4rem; color: var(--muted); border-radius: 6px; pointer-events: none; white-space: nowrap; transition: all .2s; }
+input:focus ~ label, input:not(:placeholder-shown) ~ label { top: 0; inset-inline-start: .8rem; font-size: .8rem; font-weight: 700; background: var(--surface); color: var(--brand); }
+input:autofill ~ label { top: 0; inset-inline-start: .8rem; font-size: .8rem; font-weight: 700; background: var(--surface); color: var(--brand); }
 svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.field-icon { position: absolute; left: 1rem; top: 18px; color: var(--muted); pointer-events: none; }
+.field-icon { position: absolute; inset-inline-start: 1rem; top: 18px; color: var(--muted); pointer-events: none; }
 .field:focus-within .field-icon { color: var(--brand); }
-.eye { position: absolute; right: 6px; top: 6px; width: 44px; height: 44px; min-height: 44px; padding: 0; display: grid; place-items: center; border: 0; background: none; color: var(--muted); }
+.eye { position: absolute; inset-inline-end: 6px; top: 6px; width: 44px; height: 44px; min-height: 44px; padding: 0; display: grid; place-items: center; border: 0; background: none; color: var(--muted); }
 .eye:hover { color: var(--brand); }
 @media (prefers-reduced-motion: reduce) { input, label, input::placeholder { transition: none; } }

@@ -1,0 +1,8 @@
+.play { text-align: center; }
+.word { font: 800 2rem "Bricolage Grotesque", sans-serif; margin: .5rem 0; overflow-wrap: anywhere; }
+.center { justify-content: center; margin-bottom: .8rem; }
+.big { font-size: 1.3rem; min-width: 56px; }
+.memory { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: .6rem; margin-bottom: 1rem; }
+.tile { min-height: 90px; overflow-wrap: anywhere; background: var(--brand); color: var(--brand-ink); }
+.tile.open { background: var(--surface); color: var(--ink); border-color: var(--brand); }
+.tile.done { border-color: var(--ok); color: var(--ok); }

@@ -9,3 +9,4 @@ header nav a.active { background: var(--brand); color: var(--brand-ink); }
   header nav a { white-space: nowrap; min-height: 44px; }
   header .logo { flex: 1; }
 }
+footer { text-align: center; padding: 1.2rem 16px 5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }

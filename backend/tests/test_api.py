@@ -182,6 +182,21 @@ def test_ai_providers_with_fake_server(client, monkeypatch):
     assert client.post("/api/translate", headers=h, json=body).json()["provider"] == "DeepL"
 
 
+def test_translation_falls_back_to_llm(client, monkeypatch):
+    h = signup(client, "tn@x.tn")
+    monkeypatch.setattr(ai, "LLM_API_KEY", "fake")
+    monkeypatch.setattr(ai, "DEEPL_API_KEY", "")
+    llm = httpx.Response(200, json={"choices": [{"message": {"content": "dar"}}]})
+    fake_provider(monkeypatch, lambda req: llm if req.url.path.endswith("/chat/completions") else httpx.Response(429))
+    for target in ("fr", "tn"):
+        r = client.post("/api/translate", headers=h, json={"text": "Haus", "source": "de", "target": target})
+        assert r.json() == {"translation": "dar", "provider": "AI"}
+    r = client.post("/api/chat", headers=h, json={"lang": "tn", "messages": [{"role": "user", "content": "Hallo"}]})
+    assert r.status_code == 200
+    monkeypatch.setattr(ai, "LLM_API_KEY", "")
+    assert client.post("/api/translate", headers=h, json={"text": "Haus", "source": "de", "target": "tn"}).status_code == 503
+
+
 def test_reset_email_request(monkeypatch):
     calls = []
     monkeypatch.setattr(mail, "BREVO_API_KEY", "fake")

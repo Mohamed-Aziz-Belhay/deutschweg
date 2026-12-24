@@ -2,7 +2,7 @@
 <p class="muted">{{ due().length }} {{ 'due' | t }} · {{ mastered() }}/{{ total() }} {{ 'mastered' | t }}</p>
 @if (due()[0]; as w) {
   <button class="card flash" (click)="flipped.set(!flipped())">
-    <b>{{ flipped() ? w[i18n.lang()] : w.de }}</b><small class="muted" style="font-size:.9rem">{{ 'flip' | t }}</small>
+    <b>{{ flipped() ? w[i18n.content()] : w.de }}</b><small class="muted" style="font-size:.9rem">{{ 'flip' | t }}</small>
   </button>
   <div class="row">
     <button (click)="say(w.de)">🔊 {{ 'listen' | t }}</button>

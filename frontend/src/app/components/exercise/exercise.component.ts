@@ -30,7 +30,7 @@ export class Exercise implements OnInit, OnDestroy {
       error: (e) => this.error.set(errorText(e)),
     });
   }
-  title(it: Item) { return typeof it.title === 'string' ? it.title : it.title[this.i18n.lang()]; }
+  title(it: Item) { return typeof it.title === 'string' ? it.title : it.title[this.i18n.content()]; }
   play(it: Item, rate: number) { speak(it.text!, rate); }
   ready(it: Item) { return it.questions ? complete(this.answers(), it.questions.length) : !!this.text().trim(); }
   submit(it: Item) {

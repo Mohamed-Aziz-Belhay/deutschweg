@@ -13,6 +13,7 @@ export const routes: Routes = [
       { path: 'exam/:level', loadComponent: () => import('./components/exam/exam.component').then((m) => m.Exam) },
       { path: 'placement', loadComponent: () => import('./components/placement/placement.component').then((m) => m.Placement) },
       { path: 'cards', loadComponent: () => import('./components/cards/cards.component').then((m) => m.Cards) },
+      { path: 'games', loadComponent: () => import('./components/games/games.component').then((m) => m.Games) },
       { path: 'tools', loadComponent: () => import('./components/tools/tools.component').then((m) => m.Tools) },
       { path: 'dashboard', loadComponent: () => import('./components/dashboard/dashboard.component').then((m) => m.Dashboard) },
     ],

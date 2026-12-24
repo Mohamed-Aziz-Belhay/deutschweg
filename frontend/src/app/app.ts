@@ -13,8 +13,9 @@ import { Chat } from './components/chat/chat.component';
 export class App {
   auth = inject(Auth);
   i18n = inject(I18n);
-  links = ['learn', 'cards', 'tools', 'dashboard'];
+  links = ['learn', 'cards', 'games', 'tools', 'dashboard'];
+  year = new Date().getFullYear();
   constructor() { if (this.auth.token()) inject(Api).refreshUser(); }
-  setLang(e: Event) { this.i18n.lang.set((e.target as HTMLSelectElement).value === 'en' ? 'en' : 'fr'); }
+  toggleLang() { this.i18n.lang.update((l) => (l === 'fr' ? 'tn' : 'fr')); }
   toggleTheme() { this.i18n.theme.update((t) => (t === 'dark' ? 'light' : 'dark')); }
 }

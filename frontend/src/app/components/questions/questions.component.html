@@ -8,7 +8,7 @@
       </label>
     }
     @if (details()?.[i]; as d) {
-      <p [class]="d.correct ? 'ok' : 'bad'">{{ d.correct ? '✓' : '✗ ' + question.options[d.answer] }} <span class="muted">{{ d.why[i18n.lang()] }}</span></p>
+      <p [class]="d.correct ? 'ok' : 'bad'">{{ d.correct ? '✓' : '✗ ' + question.options[d.answer] }} <span class="muted">{{ d.why[i18n.content()] }}</span></p>
     }
   </fieldset>
 }

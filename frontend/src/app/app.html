@@ -5,12 +5,11 @@
       @for (link of links; track link) { <a [routerLink]="'/' + link" routerLinkActive="active">{{ link | t }}</a> }
     }
   </nav>
-  <select style="width:auto" aria-label="Langue / Language" [value]="i18n.lang()" (change)="setLang($event)">
-    <option value="fr" [selected]="i18n.lang() === 'fr'">FR</option><option value="en" [selected]="i18n.lang() === 'en'">EN</option>
-  </select>
+  <button (click)="toggleLang()" aria-label="Traduction / ترجمة">🌐 {{ i18n.lang() === 'fr' ? 'تونسي' : 'Français' }}</button>
   <button (click)="toggleTheme()" [attr.aria-label]="'theme' | t">{{ i18n.theme() === 'dark' ? '☀️' : '🌙' }}</button>
   @if (auth.token()) { <button (click)="auth.logout()">{{ 'logout' | t }}</button> }
   @else { <a class="btn primary" routerLink="/login">{{ 'login' | t }}</a> }
 </header>
 <main><router-outlet /></main>
+<footer>{{ 'madeBy' | t }} <b>Mohamed Aziz Belhay</b> · © {{ year }} {{ 'rights' | t }}</footer>
 @if (auth.token()) { <app-chat /> }

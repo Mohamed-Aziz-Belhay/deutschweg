@@ -1,6 +1,8 @@
 import { Injectable, signal, effect, Pipe, PipeTransform, inject } from '@angular/core';
 
-export type Lang = 'fr' | 'en';
+import { TN } from './i18n.tn';
+
+export type Lang = 'fr' | 'tn';
 
 // key: [français, english]
 const TEXT: Record<string, [string, string]> = {
@@ -44,17 +46,27 @@ const TEXT: Record<string, [string, string]> = {
   forgotSent: ['Si un compte existe pour cette adresse, un lien vient d’être envoyé. Vérifiez aussi les spams.', 'If an account exists for this address, a link has been sent. Check your spam folder too.'],
   newPassword: ['Nouveau mot de passe', 'New password'], badLink: ['Lien invalide ou expiré. Demandez-en un nouveau.', 'Invalid or expired link. Request a new one.'],
   examNo: ['Sujet', 'Paper'],
+  madeBy: ['Développé par', 'Developed by'], rights: ['Tous droits réservés.', 'All rights reserved.'],
+  games: ['Jeux', 'Games'], artikelGame: ['Der, die ou das ?', 'Der, die or das?'], memoryGame: ['Memory', 'Memory'], scrambleGame: ['Mot mélangé', 'Word scramble'],
+  next: ['Suivant', 'Next'], newGame: ['Nouvelle partie', 'New game'], correct: ['Bravo !', 'Correct!'], wrong: ['Raté :', 'Wrong:'], moves: ['Coups', 'Moves'], clear: ['Effacer', 'Clear'],
 };
 
 @Injectable({ providedIn: 'root' })
 export class I18n {
-  readonly lang = signal<Lang>(read('lang') === 'en' ? 'en' : 'fr');
+  readonly lang = signal<Lang>(read('lang') === 'tn' ? 'tn' : 'fr');
+  /** Langue des leçons et du vocabulaire : pas encore traduits en tunisien. */
+  readonly content = signal<'fr' | 'en'>('fr').asReadonly();
   readonly theme = signal(read('theme') ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
   constructor() {
-    effect(() => { document.documentElement.lang = this.lang(); write('lang', this.lang()); });
+    effect(() => {
+      const tn = this.lang() === 'tn';
+      document.documentElement.lang = tn ? 'ar-TN' : 'fr';
+      document.documentElement.dir = tn ? 'rtl' : 'ltr';
+      write('lang', this.lang());
+    });
     effect(() => { document.documentElement.dataset['theme'] = this.theme(); write('theme', this.theme()); });
   }
-  t(key: string): string { return TEXT[key]?.[this.lang() === 'fr' ? 0 : 1] ?? key; }
+  t(key: string): string { return (this.lang() === 'tn' ? TN[key] : undefined) ?? TEXT[key]?.[0] ?? key; }
 }
 
 export function read(key: string): string | null { try { return localStorage.getItem(key); } catch { return null; } }
