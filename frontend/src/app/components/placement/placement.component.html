@@ -1,0 +1,10 @@
+<a routerLink="/learn">← {{ 'back' | t }}</a>
+<article class="card">
+  <h2>{{ 'placement' | t }}</h2>
+  <app-questions [questions]="questions()" [(answers)]="answers" />
+  @if (result(); as r) {
+    <h3>{{ 'yourLevel' | t }} : {{ r.level }} ({{ r.percent }} %)</h3>
+  } @else {
+    <button class="primary" [disabled]="!ready()" (click)="submit()">{{ 'check' | t }}</button>
+  }
+</article>

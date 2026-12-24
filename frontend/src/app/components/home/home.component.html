@@ -1,0 +1,11 @@
+<section style="padding:3rem 0 2rem;max-width:720px">
+  <h1>{{ 'hero' | t }}</h1>
+  <p class="muted" style="font-size:1.15rem">{{ 'heroSub' | t }}</p>
+  <a class="btn primary" [routerLink]="auth.token() ? '/learn' : '/login'">{{ 'start' | t }} →</a>
+</section>
+<div class="grid">
+  @for (s of skills; track s.key) {
+    <article class="card"><div style="font-size:2rem">{{ s.icon }}</div><h3>{{ s.name }}</h3><p class="muted">{{ s.key + 'D' | t }}</p></article>
+  }
+</div>
+<p class="muted">{{ 'disclaimer' | t }}</p>

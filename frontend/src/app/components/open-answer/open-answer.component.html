@@ -1,0 +1,14 @@
+<p>{{ item().task }}</p>
+@if (item().points) { <ul>@for (p of item().points; track p) { <li>{{ p }}</li> }</ul> }
+@if (item().phrases) { <p class="muted">{{ 'phrases' | t }} : {{ item().phrases!.join(' · ') }}</p> }
+@if (spoken()) {
+  @if (mic) { <button type="button" (click)="toggle()">{{ (recording() ? 'stop' : 'dictate') | t }} 🎙</button> }
+  @else { <p class="muted">{{ 'noMic' | t }}</p> }
+}
+<label>{{ 'answer' | t }}
+  <textarea rows="6" maxlength="3000" lang="de" [ngModel]="text()" (ngModelChange)="text.set($event)"></textarea>
+</label>
+@if (item().min_words) { <p class="muted">{{ count() }} {{ 'words' | t }} ({{ 'minimum' | t }} {{ item().min_words }})</p> }
+<label>{{ 'selfRate' | t }} : {{ rating() }} %
+  <input type="range" min="0" max="100" step="10" [ngModel]="rating()" (ngModelChange)="rating.set(+$event)">
+</label>

@@ -1,0 +1,19 @@
+<h1>{{ 'cards' | t }}</h1>
+<p class="muted">{{ due().length }} {{ 'due' | t }} · {{ mastered() }}/{{ total() }} {{ 'mastered' | t }}</p>
+@if (due()[0]; as w) {
+  <button class="card flash" (click)="flipped.set(!flipped())">
+    <b>{{ flipped() ? w[i18n.lang()] : w.de }}</b><small class="muted" style="font-size:.9rem">{{ 'flip' | t }}</small>
+  </button>
+  <div class="row">
+    <button (click)="say(w.de)">🔊 {{ 'listen' | t }}</button>
+    <button (click)="review(w, false)">✗ {{ 'again' | t }}</button>
+    <button class="primary" (click)="review(w, true)">✓ {{ 'knew' | t }}</button>
+  </div>
+} @else if (loaded()) { <p class="card">{{ 'done' | t }}</p> }
+<form class="card" style="margin-top:2rem" (ngSubmit)="add()">
+  <h3>{{ 'addWord' | t }}</h3>
+  <label>{{ 'german' | t }}<input name="de" required maxlength="80" [(ngModel)]="de"></label>
+  <label>{{ 'meaning' | t }}<input name="meaning" required maxlength="160" [(ngModel)]="meaning"></label>
+  @if (message()) { <p role="status">{{ message() }}</p> }
+  <button class="primary">{{ 'save' | t }}</button>
+</form>

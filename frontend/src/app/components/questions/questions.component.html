@@ -1,0 +1,14 @@
+@for (question of questions(); track $index; let i = $index) {
+  <fieldset style="border:0;padding:0;margin:1rem 0">
+    <legend><b>{{ i + 1 }}. {{ question.q }}</b></legend>
+    @for (option of question.options; track $index; let j = $index) {
+      <label class="option">
+        <input type="radio" [name]="prefix() + i" [checked]="answers()[i] === j" [disabled]="!!details()" (change)="pick(i, j)">
+        {{ option }}
+      </label>
+    }
+    @if (details()?.[i]; as d) {
+      <p [class]="d.correct ? 'ok' : 'bad'">{{ d.correct ? '✓' : '✗ ' + question.options[d.answer] }} <span class="muted">{{ d.why[i18n.lang()] }}</span></p>
+    }
+  </fieldset>
+}

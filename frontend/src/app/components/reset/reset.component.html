@@ -1,0 +1,20 @@
+<div class="auth">
+  <form class="auth-card" (ngSubmit)="submit()">
+    <header class="auth-head">
+      <p class="auth-brand">Deutsch<span>Weg</span></p>
+      <div class="auth-avatar" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
+      </div>
+      <h2>{{ 'newPassword' | t }}</h2>
+      <p class="muted">{{ 'passwordHint' | t }}</p>
+    </header>
+
+    <app-field icon="lock" name="password" type="password" autocomplete="new-password" [maxlength]="128"
+      [label]="'newPassword' | t" [placeholder]="'passwordPh' | t" [(value)]="password" />
+
+    @if (failed()) { <p class="auth-error" role="alert">{{ 'badLink' | t }} <a routerLink="/forgot">{{ 'forgot' | t }}</a></p> }
+    @if (error()) { <p class="auth-error" role="alert">{{ error() }}</p> }
+    <button class="primary auth-submit" [disabled]="busy() || failed() || password().length < 8">{{ 'save' | t }}</button>
+    <p class="auth-foot"><a routerLink="/login">← {{ 'back' | t }}</a></p>
+  </form>
+</div>

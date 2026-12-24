@@ -1,0 +1,16 @@
+<header>
+  <a class="logo" routerLink="/">Deutsch<span>Weg</span></a>
+  <nav>
+    @if (auth.token()) {
+      @for (link of links; track link) { <a [routerLink]="'/' + link" routerLinkActive="active">{{ link | t }}</a> }
+    }
+  </nav>
+  <select style="width:auto" aria-label="Langue / Language" [value]="i18n.lang()" (change)="setLang($event)">
+    <option value="fr" [selected]="i18n.lang() === 'fr'">FR</option><option value="en" [selected]="i18n.lang() === 'en'">EN</option>
+  </select>
+  <button (click)="toggleTheme()" [attr.aria-label]="'theme' | t">{{ i18n.theme() === 'dark' ? '☀️' : '🌙' }}</button>
+  @if (auth.token()) { <button (click)="auth.logout()">{{ 'logout' | t }}</button> }
+  @else { <a class="btn primary" routerLink="/login">{{ 'login' | t }}</a> }
+</header>
+<main><router-outlet /></main>
+@if (auth.token()) { <app-chat /> }

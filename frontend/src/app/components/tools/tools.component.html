@@ -1,0 +1,20 @@
+<h1>{{ 'tools' | t }}</h1>
+<form class="card" (ngSubmit)="translate()">
+  <h2>{{ 'translate' | t }}</h2>
+  <div class="row" style="flex-wrap:nowrap">
+    <select name="source" aria-label="Source" [(ngModel)]="source">@for (l of langs; track l) { <option [value]="l">{{ l.toUpperCase() }}</option> }</select>
+    <button type="button" (click)="swap()" aria-label="Swap">⇄</button>
+    <select name="target" aria-label="Target" [(ngModel)]="target">@for (l of langs; track l) { <option [value]="l">{{ l.toUpperCase() }}</option> }</select>
+  </div>
+  <textarea name="text" rows="3" maxlength="450" aria-label="Text" [(ngModel)]="text" style="margin:.6rem 0"></textarea>
+  <button class="primary" [disabled]="!text.trim() || source === target">{{ 'translate' | t }}</button>
+  @if (translation()) { <p style="font-size:1.2rem" dir="auto">{{ translation() }}</p><small class="muted">{{ provider() }}</small> }
+  @if (translateError()) { <p class="bad">{{ translateError() }}</p> }
+</form>
+<form class="card" (ngSubmit)="summarize()">
+  <h2>{{ 'summary' | t }}</h2>
+  <label>{{ 'pasteText' | t }}<textarea name="long" rows="7" maxlength="4000" [(ngModel)]="long"></textarea></label>
+  <button class="primary" [disabled]="long.trim().length < 40 || busy()">{{ 'summarize' | t }}</button>
+  @if (summary()) { <p class="pre">{{ summary() }}</p> }
+  @if (summaryError()) { <p class="bad">{{ summaryError() }}</p> }
+</form>

@@ -1,0 +1,5 @@
+.chat-toggle { position: fixed; right: 16px; bottom: 16px; z-index: 3; box-shadow: var(--shadow); }
+.chat { position: fixed; right: 16px; bottom: 72px; width: min(380px, calc(100vw - 32px)); height: min(520px, 70vh); display: flex; flex-direction: column; z-index: 3; margin: 0; }
+.chat .log { flex: 1; overflow-y: auto; }
+.chat .log p { border-radius: 12px; padding: .5rem .7rem; background: var(--bg); white-space: pre-wrap; }
+.chat .log p.me { background: var(--brand); color: var(--brand-ink); margin-left: 2rem; }

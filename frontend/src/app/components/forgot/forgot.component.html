@@ -1,0 +1,20 @@
+<div class="auth">
+  <form class="auth-card" (ngSubmit)="submit()">
+    <header class="auth-head">
+      <p class="auth-brand">Deutsch<span>Weg</span></p>
+      <div class="auth-avatar" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
+      </div>
+      <h2>{{ 'forgot' | t }}</h2>
+      @if (!sent()) { <p class="muted">{{ 'forgotSub' | t }}</p> }
+    </header>
+
+    @if (sent()) { <p class="auth-ok" role="status">{{ 'forgotSent' | t }}</p> }
+    @else {
+      <app-field icon="mail" name="email" type="email" autocomplete="email" [label]="'email' | t" [placeholder]="'emailPh' | t" [(value)]="email" />
+      @if (error()) { <p class="auth-error" role="alert">{{ error() }}</p> }
+      <button class="primary auth-submit" [disabled]="busy() || !valid()">{{ 'sendLink' | t }}</button>
+    }
+    <p class="auth-foot"><a routerLink="/login">← {{ 'back' | t }}</a></p>
+  </form>
+</div>

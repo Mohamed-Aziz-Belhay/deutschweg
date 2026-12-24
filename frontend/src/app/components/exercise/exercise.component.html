@@ -1,0 +1,32 @@
+<a routerLink="/learn">← {{ 'back' | t }}</a>
+@if (item(); as it) {
+  <article class="card">
+    <h2>{{ title(it) }}</h2>
+    @if (skill() === 'grammar') {
+      <p>{{ it.explain[i18n.lang()] }}</p>
+      <ul>@for (e of it.examples; track e) { <li lang="de">{{ e }}</li> }</ul>
+    }
+    @if (skill() === 'lesen') { <p class="pre" lang="de">{{ it.text }}</p> }
+    @if (skill() === 'hoeren') {
+      <div class="row">
+        <button class="primary" (click)="play(it, 0.95)">▶ {{ 'listen' | t }}</button>
+        <button (click)="play(it, 0.7)">🐢 {{ 'slow' | t }}</button>
+      </div>
+      @if (result()) { <p class="muted" lang="de">{{ 'script' | t }} : {{ it.text }}</p> }
+    }
+    @if (it.questions) {
+      <app-questions [questions]="it.questions" [details]="result()?.details ?? null" [(answers)]="answers" />
+    } @else {
+      <app-open-answer [item]="it" [spoken]="skill() === 'sprechen'" [(text)]="text" [(rating)]="rating" />
+    }
+    @if (error()) { <p class="bad" role="alert">{{ error() }}</p> }
+    @if (result(); as r) {
+      <h3>{{ 'score' | t }} : {{ r.percent }} % @if (r.self_assessed) { <small class="muted">({{ 'self' | t }})</small> }</h3>
+      @if (r.feedback) { <p class="pre">{{ r.feedback }}</p> }
+      @if (r.model) { <p><b>{{ 'model' | t }}</b></p><p class="muted" lang="de">{{ r.model }}</p> }
+      <button (click)="reset()">{{ 'retry' | t }}</button>
+    } @else {
+      <button class="primary" [disabled]="busy() || !ready(it)" (click)="submit(it)">{{ 'check' | t }}</button>
+    }
+  </article>
+}

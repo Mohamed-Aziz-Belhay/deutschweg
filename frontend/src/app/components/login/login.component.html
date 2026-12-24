@@ -1,0 +1,29 @@
+<div class="auth">
+  <form class="auth-card" (ngSubmit)="submit()">
+    <header class="auth-head">
+      <p class="auth-brand">Deutsch<span>Weg</span></p>
+      <div class="auth-avatar" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" /></svg>
+      </div>
+      <h2>{{ mode() | t }}</h2>
+      <p class="muted">{{ (mode() === 'login' ? 'loginSub' : 'registerSub') | t }}</p>
+    </header>
+
+    @if (mode() === 'register') {
+      <app-field icon="user" name="name" autocomplete="name" [maxlength]="80" [label]="'name' | t" [placeholder]="'namePh' | t" [(value)]="name" />
+    }
+    <app-field icon="mail" name="email" type="email" autocomplete="email" [label]="'email' | t" [placeholder]="'emailPh' | t" [(value)]="email" />
+    <app-field icon="lock" name="password" type="password" [autocomplete]="mode() === 'login' ? 'current-password' : 'new-password'"
+      [maxlength]="128" [label]="'password' | t" [placeholder]="'passwordPh' | t" [(value)]="password" />
+
+    @if (mode() === 'register') { <p class="auth-hint muted">{{ 'passwordHint' | t }}</p> }
+    @else { <p class="auth-hint auth-right"><a routerLink="/forgot">{{ 'forgot' | t }}</a></p> }
+    @if (error()) { <p class="auth-error" role="alert">{{ error() }}</p> }
+
+    <button class="primary auth-submit" [disabled]="busy() || !valid()">{{ mode() | t }}</button>
+    <p class="auth-foot muted">
+      {{ (mode() === 'login' ? 'noAccount' : 'hasAccount') | t }}
+      <button type="button" class="auth-link" (click)="switchMode()">{{ (mode() === 'login' ? 'register' : 'login') | t }}</button>
+    </p>
+  </form>
+</div>

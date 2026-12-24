@@ -1,0 +1,11 @@
+header { display: flex; flex-wrap: wrap; gap: .4rem 1rem; align-items: center; padding: .8rem 16px; background: var(--surface); border-bottom: 1px solid var(--line); }
+header .logo { font: 800 1.3rem "Bricolage Grotesque", sans-serif; text-decoration: none; color: var(--ink); }
+header .logo span { background: var(--sun); color: #16181d; border-radius: 6px; padding: 0 .35rem; }
+header nav { display: flex; flex-wrap: wrap; gap: .25rem; flex: 1; }
+header nav a { text-decoration: none; color: var(--muted); padding: .35rem .7rem; border-radius: 99px; font-weight: 500; }
+header nav a.active { background: var(--brand); color: var(--brand-ink); }
+@media (max-width: 700px) {
+  header nav { order: 9; flex-basis: 100%; flex-wrap: nowrap; overflow-x: auto; }
+  header nav a { white-space: nowrap; min-height: 44px; }
+  header .logo { flex: 1; }
+}

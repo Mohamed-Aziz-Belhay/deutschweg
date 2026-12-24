@@ -1,0 +1,37 @@
+<a routerLink="/learn">← {{ 'back' | t }}</a>
+<h1>{{ 'mock' | t }} {{ level() }}</h1>
+<p class="muted">{{ 'mockInfo' | t }} · {{ 'time' | t }} : {{ minutes() }} min</p>
+@if (error()) { <p class="bad" role="alert">{{ error() }}</p> }
+@if (exam(); as e) {
+  @if (e.variants > 1) {
+    <div class="row" style="margin-bottom:1rem">
+      @for (v of [].constructor(e.variants); track $index) {
+        <button [class.primary]="variant() === $index" (click)="load($index)">{{ 'examNo' | t }} {{ $index + 1 }}</button>
+      }
+    </div>
+  }
+  <section class="card"><h2>Hören</h2>
+    @for (it of e.hoeren; track it.id; let i = $index) {
+      <button (click)="play(it)">▶ {{ it.title }}</button>
+      <app-questions [prefix]="it.id" [questions]="it.questions!" [(answers)]="hoeren[i]" />
+    }
+  </section>
+  <section class="card"><h2>Lesen</h2>
+    @for (it of e.lesen; track it.id; let i = $index) {
+      <h3>{{ it.title }}</h3><p class="pre" lang="de">{{ it.text }}</p>
+      <app-questions [prefix]="it.id" [questions]="it.questions!" [(answers)]="lesen[i]" />
+    }
+  </section>
+  <section class="card"><h2>Schreiben</h2><app-open-answer [item]="e.schreiben" [(text)]="writeText" [(rating)]="writeRating" /></section>
+  <section class="card"><h2>Sprechen</h2><app-open-answer [item]="e.sprechen" [spoken]="true" [(text)]="speakText" [(rating)]="speakRating" /></section>
+  @if (result(); as r) {
+    <section class="card" aria-live="polite">
+      <h2 [class]="r.passed ? 'ok' : 'bad'">{{ (r.passed ? 'passed' : 'failed') | t }}</h2>
+      <p>Hören {{ r.points.hoeren }}/15 · Lesen {{ r.points.lesen }}/15 · Schreiben {{ r.points.schreiben }}/15 · Sprechen {{ r.points.sprechen }}/15</p>
+      <h3>{{ 'score' | t }} : {{ r.total }}/60 @if (r.self_assessed) { <small class="muted">({{ 'self' | t }})</small> }</h3>
+      @if (r.unlocked) { <p>{{ 'unlocked' | t }} : {{ r.unlocked }}</p> }
+    </section>
+  } @else {
+    <button class="primary" [disabled]="busy() || !ready(e)" (click)="submit()">{{ 'check' | t }}</button>
+  }
+}

@@ -1,0 +1,28 @@
+<h1>{{ 'learn' | t }}</h1>
+<div class="row" style="margin-bottom:1rem">
+  @for (l of levels(); track l.id) {
+    <button [class.primary]="l.id === level()" [disabled]="l.locked" [title]="l.locked ? i18n.t('locked') : ''" (click)="select(l.id)">{{ l.id }} {{ l.locked ? '🔒' : '' }}</button>
+  }
+  <a class="btn" routerLink="/placement">{{ 'placement' | t }}</a>
+  <a class="btn" [routerLink]="['/exam', level()]">{{ 'mock' | t }} {{ level() }}</a>
+</div>
+@if (content(); as c) {
+  <div class="grid">
+    @for (s of skills; track s.key) {
+      <section class="card">
+        <h3>{{ s.icon }} {{ s.name || (s.key | t) }}</h3>
+        @for (item of c[s.key]; track item.id) {
+          <p><a [routerLink]="['/learn', level(), s.key, item.id]">{{ title(item) }}</a></p>
+        }
+      </section>
+    }
+  </div>
+  <details class="card" style="margin-top:1rem">
+    <summary><b>{{ 'vocab' | t }} ({{ c['vocab'].length }})</b></summary>
+    <div class="grid">
+      @for (w of c['vocab']; track w.de) {
+        <div><button (click)="say(w.de)" [attr.aria-label]="('listen' | t) + ' ' + w.de">🔊</button> <b>{{ w.de }}</b> <span class="muted">{{ w[i18n.lang()] }}</span></div>
+      }
+    </div>
+  </details>
+}

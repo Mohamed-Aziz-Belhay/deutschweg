@@ -1,0 +1,21 @@
+import { Routes } from '@angular/router';
+import { signedIn } from './core/api';
+
+export const routes: Routes = [
+  { path: '', loadComponent: () => import('./components/home/home.component').then((m) => m.Home) },
+  { path: 'login', loadComponent: () => import('./components/login/login.component').then((m) => m.Login) },
+  { path: 'forgot', loadComponent: () => import('./components/forgot/forgot.component').then((m) => m.Forgot) },
+  { path: 'reset', loadComponent: () => import('./components/reset/reset.component').then((m) => m.Reset) },
+  {
+    path: '', canActivate: [signedIn], children: [
+      { path: 'learn', loadComponent: () => import('./components/learn/learn.component').then((m) => m.Learn) },
+      { path: 'learn/:level/:skill/:id', loadComponent: () => import('./components/exercise/exercise.component').then((m) => m.Exercise) },
+      { path: 'exam/:level', loadComponent: () => import('./components/exam/exam.component').then((m) => m.Exam) },
+      { path: 'placement', loadComponent: () => import('./components/placement/placement.component').then((m) => m.Placement) },
+      { path: 'cards', loadComponent: () => import('./components/cards/cards.component').then((m) => m.Cards) },
+      { path: 'tools', loadComponent: () => import('./components/tools/tools.component').then((m) => m.Tools) },
+      { path: 'dashboard', loadComponent: () => import('./components/dashboard/dashboard.component').then((m) => m.Dashboard) },
+    ],
+  },
+  { path: '**', redirectTo: '' },
+];
