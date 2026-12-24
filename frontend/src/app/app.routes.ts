@@ -14,6 +14,7 @@ export const routes: Routes = [
       { path: 'placement', loadComponent: () => import('./components/placement/placement.component').then((m) => m.Placement) },
       { path: 'cards', loadComponent: () => import('./components/cards/cards.component').then((m) => m.Cards) },
       { path: 'games', loadComponent: () => import('./components/games/games.component').then((m) => m.Games) },
+      { path: 'pictures', loadComponent: () => import('./components/pictures/pictures.component').then((m) => m.Pictures) },
       { path: 'tools', loadComponent: () => import('./components/tools/tools.component').then((m) => m.Tools) },
       { path: 'dashboard', loadComponent: () => import('./components/dashboard/dashboard.component').then((m) => m.Dashboard) },
     ],

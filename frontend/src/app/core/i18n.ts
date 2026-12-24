@@ -46,6 +46,7 @@ const TEXT: Record<string, [string, string]> = {
   forgotSent: ['Si un compte existe pour cette adresse, un lien vient d’être envoyé. Vérifiez aussi les spams.', 'If an account exists for this address, a link has been sent. Check your spam folder too.'],
   newPassword: ['Nouveau mot de passe', 'New password'], badLink: ['Lien invalide ou expiré. Demandez-en un nouveau.', 'Invalid or expired link. Request a new one.'],
   examNo: ['Sujet', 'Paper'],
+  pictures: ['Images', 'Pictures'], explore: ['Découvrir', 'Explore'], quiz: ['Quiz', 'Quiz'], tapPart: ['Touchez un numéro pour entendre le mot.', 'Tap a number to hear the word.'],
   madeBy: ['Développé par', 'Developed by'], rights: ['Tous droits réservés.', 'All rights reserved.'],
   games: ['Jeux', 'Games'], artikelGame: ['Der, die ou das ?', 'Der, die or das?'], memoryGame: ['Memory', 'Memory'], scrambleGame: ['Mot mélangé', 'Word scramble'],
   next: ['Suivant', 'Next'], newGame: ['Nouvelle partie', 'New game'], correct: ['Bravo !', 'Correct!'], wrong: ['Raté :', 'Wrong:'], moves: ['Coups', 'Moves'], clear: ['Effacer', 'Clear'],

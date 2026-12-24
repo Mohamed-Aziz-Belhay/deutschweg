@@ -13,7 +13,7 @@ import { Chat } from './components/chat/chat.component';
 export class App {
   auth = inject(Auth);
   i18n = inject(I18n);
-  links = ['learn', 'cards', 'games', 'tools', 'dashboard'];
+  links = ['learn', 'cards', 'pictures', 'games', 'tools', 'dashboard'];
   year = new Date().getFullYear();
   constructor() { if (this.auth.token()) inject(Api).refreshUser(); }
   toggleLang() { this.i18n.lang.update((l) => (l === 'fr' ? 'tn' : 'fr')); }

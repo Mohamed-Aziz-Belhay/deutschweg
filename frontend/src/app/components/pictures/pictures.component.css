@@ -1,0 +1,19 @@
+.layout { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); align-items: start; }
+.layout > .card { margin: 0; text-align: center; }
+.ask { font: 800 1.6rem "Bricolage Grotesque", sans-serif; margin: 0; }
+svg { width: 100%; max-height: 70vh; direction: ltr; }
+.art { fill: none; stroke: #2a2d36; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.limb { stroke-width: 20; fill: none; }
+.limb.skin { stroke: #f2c9a5; } .limb.pants { stroke: #4a6fb5; stroke-width: 28; }
+.skin { fill: #f2c9a5; } .shirt { fill: #ffc531; } .pants { fill: #4a6fb5; } .hair { fill: #6b4326; } .shoe { fill: #2a2d36; }
+.white { fill: #fff; } .lips { fill: #d9605a; } .roof { fill: #c0503f; } .wall { fill: #f7ecd5; } .glass { fill: #a9d8f5; } .grass { fill: #6fb36a; }
+.tire { stroke-width: 7; } .frame { stroke: #3b3fd8; stroke-width: 6; } .lamp { fill: #ffe680; }
+:host-context([data-theme="dark"]) .art { background: none; }
+:host-context([data-theme="dark"]) .art > path:not([class]), :host-context([data-theme="dark"]) .art > circle:not([class]), :host-context([data-theme="dark"]) .tire { stroke: #c9ccd8; }
+.pin { cursor: pointer; }
+.pin circle { fill: var(--brand); stroke: #fff; stroke-width: 2; }
+.pin text { fill: var(--brand-ink); font: 700 11px Figtree, sans-serif; text-anchor: middle; pointer-events: none; }
+.pin.on circle { fill: var(--sun); } .pin.on text { fill: #16181d; }
+.list { padding-inline-start: 2.6rem; text-align: start; }
+.list li { margin: .35rem 0; }
+.list button { width: 100%; display: flex; justify-content: space-between; gap: .6rem; text-align: start; }
