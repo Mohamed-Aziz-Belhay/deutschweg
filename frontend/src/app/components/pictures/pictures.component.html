@@ -1,6 +1,9 @@
 <h1>🖼️ {{ 'pictures' | t }}</h1>
+<div class="row" style="margin-bottom:.8rem">
+  @for (g of groups; track g) { <button [class.primary]="g === topic().group" [attr.aria-pressed]="g === topic().group" (click)="chooseGroup(g)">{{ g | t }}</button> }
+</div>
 <div class="row">
-  @for (t of topics; track t.id) { <button [class.primary]="t === topic()" (click)="choose(t)" lang="de">{{ t.title }}</button> }
+  @for (t of topicsOf(topic().group); track t.id) { <button [class.primary]="t === topic()" (click)="choose(t)" lang="de">{{ t.title }}</button> }
 </div>
 <div class="row" style="margin:.8rem 0 1rem">
   <button [class.primary]="!quiz()" (click)="setQuiz(false)">{{ 'explore' | t }}</button>

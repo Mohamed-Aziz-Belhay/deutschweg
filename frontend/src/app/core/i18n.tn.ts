@@ -35,6 +35,7 @@ export const TN: Record<string, string> = {
   forgotSent: 'إذا فمّا حساب بالإيميل هذا، راهو تبعثلك رابط. ثبّت زادة في السبام.',
   newPassword: 'كلمة سر جديدة', badLink: 'الرابط غالط ولا وفى وقتو. اطلب واحد جديد.', examNo: 'موضوع',
   pictures: 'الصور', explore: 'اكتشف', quiz: 'اختبار', tapPart: 'انزل على نومرو باش تسمع الكلمة.',
+  groupBody: 'البدن', groupHome: 'الدار', groupWorld: 'الدنيا',
   madeBy: 'طوّرو', rights: 'جميع الحقوق محفوظة.',
   artikelGame: '\u200FDer ولا die ولا das؟', memoryGame: 'لعبة الذاكرة', scrambleGame: 'كلمة مخلوطة',
   next: 'اللي بعدو', newGame: 'لعبة جديدة', correct: 'برافو!', wrong: 'غالط:', moves: 'المحاولات', clear: 'امسح',

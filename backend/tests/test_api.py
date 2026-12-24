@@ -201,6 +201,16 @@ def test_translation_falls_back_to_llm(client, monkeypatch):
     assert client.post("/api/translate", headers=h, json={"text": "Haus", "source": "de", "target": "tn"}).status_code == 503
 
 
+def test_translation_prefers_llm(client, monkeypatch):
+    """MyMemory echoes some single words, so the LLM is asked first."""
+    h = signup(client, "llm@x.tn")
+    monkeypatch.setattr(ai, "LLM_API_KEY", "fake")
+    monkeypatch.setattr(ai, "DEEPL_API_KEY", "")
+    fake_provider(monkeypatch, lambda req: httpx.Response(200, json={"choices": [{"message": {"content": "das Haus"}}]}))
+    r = client.post("/api/translate", headers=h, json={"text": "maison", "source": "fr", "target": "de"})
+    assert r.json() == {"translation": "das Haus", "provider": "AI"}
+
+
 def test_reset_email_request(monkeypatch):
     calls = []
     monkeypatch.setattr(mail, "BREVO_API_KEY", "fake")
