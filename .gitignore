@@ -6,3 +6,12 @@
 **/.env
 .venv
 backend/static
+
+# Secrets et données locales
+**/.env.*
+!**/.env.example
+**/*.db-*
+**/*.sqlite*
+**/*.pem
+**/*.key
+**/*.log
