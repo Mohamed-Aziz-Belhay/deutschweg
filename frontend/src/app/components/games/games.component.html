@@ -22,12 +22,12 @@
     <p class="muted">{{ index() + 1 }}/{{ queue().length }} · {{ 'score' | t }} : {{ score() }}</p>
     @if (game() === 'artikelGame') {
       <p class="word" lang="de">___ {{ bare(w) }}</p>
-      <p class="muted">{{ w[i18n.content()] }}</p>
+      <p class="muted">{{ i18n.meaning(w) }}</p>
       <div class="row center" dir="ltr">
         @for (a of articles; track a) { <button class="big" [disabled]="answer() !== null" (click)="guessArticle(a)">{{ a }}</button> }
       </div>
     } @else {
-      <p class="muted">{{ w[i18n.content()] }}</p>
+      <p class="muted">{{ i18n.meaning(w) }}</p>
       <p class="word" lang="de">{{ typed() || '…' }}</p>
       <div class="row center" dir="ltr">
         @for (letter of letters(); track $index; let i = $index) {

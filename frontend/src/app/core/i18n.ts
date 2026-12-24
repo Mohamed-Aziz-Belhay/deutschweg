@@ -54,7 +54,7 @@ const TEXT: Record<string, [string, string]> = {
 @Injectable({ providedIn: 'root' })
 export class I18n {
   readonly lang = signal<Lang>(read('lang') === 'tn' ? 'tn' : 'fr');
-  /** Langue des leçons et du vocabulaire : pas encore traduits en tunisien. */
+  /** Langue des leçons : pas encore traduites en tunisien. */
   readonly content = signal<'fr' | 'en'>('fr').asReadonly();
   readonly theme = signal(read('theme') ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
   constructor() {
@@ -66,6 +66,8 @@ export class I18n {
     });
     effect(() => { document.documentElement.dataset['theme'] = this.theme(); write('theme', this.theme()); });
   }
+  /** Sens d'un mot : en tunisien s'il existe, sinon en français. */
+  meaning(w: { fr: string; tn?: string }): string { return (this.lang() === 'tn' && w.tn) || w.fr; }
   t(key: string): string { return (this.lang() === 'tn' ? TN[key] : undefined) ?? TEXT[key]?.[0] ?? key; }
 }
 

@@ -65,9 +65,9 @@ export class Games implements OnDestroy {
       this.queue.set(shuffle(this.words.filter((w) => /^\p{L}{3,12}$/u.test(this.bare(w)))).slice(0, ROUNDS));
       this.scramble();
     } else {
-      const lang = this.i18n.content();
-      const unique = [...new Map(shuffle(this.words).map((w) => [w[lang], w])).values()].slice(0, 6);
-      this.tiles.set(shuffle(unique.flatMap((w, i) => [{ id: 2 * i, pair: i, text: w.de }, { id: 2 * i + 1, pair: i, text: w[lang] }])));
+      const mean = (w: Word) => this.i18n.meaning(w);
+      const unique = [...new Map(shuffle(this.words).map((w) => [mean(w), w])).values()].slice(0, 6);
+      this.tiles.set(shuffle(unique.flatMap((w, i) => [{ id: 2 * i, pair: i, text: w.de }, { id: 2 * i + 1, pair: i, text: mean(w) }])));
     }
   }
 

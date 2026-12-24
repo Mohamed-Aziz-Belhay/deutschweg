@@ -9,7 +9,7 @@ export interface User { name: string; email: string; level: string; goal: Goal |
 export interface Question { q: string; options: string[] }
 export interface Detail { correct: boolean; answer: number; why: { fr: string; en: string } }
 export interface Item { id: string; title: any; text?: string; task?: string; points?: string[]; min_words?: number; phrases?: string[]; explain?: any; examples?: string[]; questions?: Question[] }
-export interface Word { de: string; fr: string; en: string; box?: number }
+export interface Word { de: string; fr: string; en: string; tn?: string; box?: number }
 
 @Injectable({ providedIn: 'root' })
 export class Auth {

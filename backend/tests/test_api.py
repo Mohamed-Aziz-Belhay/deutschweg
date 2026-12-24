@@ -43,6 +43,10 @@ def test_content_is_consistent():
     assert len(ids) == len(set(ids))
 
 
+def test_tunisian_vocabulary():
+    assert all(w["tn"] for w in LEVELS["A1"]["vocab"])
+
+
 def test_auth_and_hidden_answers(client):
     assert client.get("/api/me").status_code == 401
     h = signup(client, "a@x.tn")

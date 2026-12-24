@@ -4,6 +4,7 @@ To add a level: create a module exposing LEVEL, then register it in LEVELS and O
 """
 from . import a1, a1_more, a2, a2_more, b11
 from .placement import PLACEMENT
+from .tn import TN
 
 
 def _exams(mocks):
@@ -24,4 +25,8 @@ LEVELS = {
              "mocks": _exams(b11.MOCKS)},
 }
 ORDER = ["A1", "A2", "B1.1"]
+for _level in LEVELS.values():
+    for _word in _level["vocab"]:
+        if _word["de"] in TN:
+            _word["tn"] = TN[_word["de"]]
 __all__ = ["LEVELS", "ORDER", "PLACEMENT"]

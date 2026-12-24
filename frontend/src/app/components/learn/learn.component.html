@@ -21,7 +21,7 @@
     <summary><b>{{ 'vocab' | t }} ({{ c['vocab'].length }})</b></summary>
     <div class="grid">
       @for (w of c['vocab']; track w.de) {
-        <div><button (click)="say(w.de)" [attr.aria-label]="('listen' | t) + ' ' + w.de">🔊</button> <b>{{ w.de }}</b> <span class="muted">{{ w[i18n.content()] }}</span></div>
+        <div><button (click)="say(w.de)" [attr.aria-label]="('listen' | t) + ' ' + w.de">🔊</button> <b>{{ w.de }}</b> <span class="muted">{{ i18n.meaning(w) }}</span></div>
       }
     </div>
   </details>
