@@ -35,7 +35,7 @@ export const TN: Record<string, string> = {
   forgotSent: 'إذا فمّا حساب بالإيميل هذا، راهو تبعثلك رابط. ثبّت زادة في السبام.',
   newPassword: 'كلمة سر جديدة', badLink: 'الرابط غالط ولا وفى وقتو. اطلب واحد جديد.', examNo: 'موضوع',
   pictures: 'الصور', explore: 'اكتشف', quiz: 'اختبار', tapPart: 'انزل على نومرو باش تسمع الكلمة.',
-  groupBody: 'البدن', groupHome: 'الدار', groupWorld: 'الدنيا',
+  groupBody: 'البدن', groupHome: 'الدار', groupWorld: 'الدنيا', groupSchool: 'المكتب', groupGermany: 'ألمانيا',
   course: 'الدروس PDF', downloadPdf: 'نزّل PDF', pdfHelp: 'في النافذة اللي تتحلّ، اختار «Enregistrer au format PDF».',
   privacy: 'الخصوصية', deleteAccount: 'امسح الحساب متاعي', deleteWarn: 'الحساب والنتائج والبطاقات متاعك يتمسحو على طول.',
   confirmDelete: 'إي، امسحو نهائيا', wrongPassword: 'كلمة السر غالطة.',

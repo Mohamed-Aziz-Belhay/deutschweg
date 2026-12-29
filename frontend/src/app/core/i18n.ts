@@ -47,7 +47,7 @@ const TEXT: Record<string, [string, string]> = {
   newPassword: ['Nouveau mot de passe', 'New password'], badLink: ['Lien invalide ou expiré. Demandez-en un nouveau.', 'Invalid or expired link. Request a new one.'],
   examNo: ['Sujet', 'Paper'],
   pictures: ['Images', 'Pictures'], explore: ['Découvrir', 'Explore'], quiz: ['Quiz', 'Quiz'], tapPart: ['Touchez un numéro pour entendre le mot.', 'Tap a number to hear the word.'],
-  groupBody: ['Corps', 'Body'], groupHome: ['Maison', 'Home'], groupWorld: ['Monde', 'World'],
+  groupBody: ['Corps', 'Body'], groupHome: ['Maison', 'Home'], groupWorld: ['Monde', 'World'], groupSchool: ['École', 'School'], groupGermany: ['Allemagne', 'Germany'],
   course: ['Cours PDF', 'PDF course'], downloadPdf: ['Télécharger en PDF', 'Download PDF'], pdfHelp: ['Dans la fenêtre qui s’ouvre, choisissez « Enregistrer au format PDF ».', 'In the window that opens, choose “Save as PDF”.'],
   privacy: ['Confidentialité', 'Privacy'], deleteAccount: ['Supprimer mon compte', 'Delete my account'],
   deleteWarn: ['Votre compte, vos résultats et vos cartes seront effacés définitivement.', 'Your account, results and cards will be erased for good.'],

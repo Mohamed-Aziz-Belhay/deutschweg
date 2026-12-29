@@ -1,7 +1,9 @@
+import { MAP_BOX, PLACE_PINS, STATE_PINS } from './germany.map';
+
 /** emoji ou color : l'élément est dessiné à la position (x, y) ; sinon x, y est le numéro sur le dessin. */
 export interface Part { de: string; fr: string; tn: string; x: number; y: number; emoji?: string; color?: string }
-export type Group = 'groupBody' | 'groupHome' | 'groupWorld';
-export interface Topic { group: Group; id: 'body' | 'face' | 'house' | 'clothes' | 'bike' | 'bedroom' | 'living' | 'kitchen' | 'bathroom' | 'colors' | 'animals' | 'transport'; title: string; box: string; parts: Part[] }
+export type Group = 'groupBody' | 'groupHome' | 'groupSchool' | 'groupGermany' | 'groupWorld';
+export interface Topic { group: Group; id: string; title: string; box: string; parts: Part[] }
 
 const p = (de: string, fr: string, tn: string, x: number, y: number): Part => ({ de, fr, tn, x, y });
 
@@ -28,10 +30,14 @@ export const TOPICS: Topic[] = [
     p('die Küche', 'la cuisine', 'الكوجينة', 72, 290), p('das Wohnzimmer', 'le salon', 'الصالة', 222, 290), p('die Tür', 'la porte', 'الباب', 150, 335),
     p('der Garten', 'le jardin', 'الجنينة', 20, 372), p('der Baum', "l'arbre", 'الشجرة', 281, 310),
   ] },
-  { group: 'groupBody', id: 'clothes', title: 'Die Kleidung', box: '0 0 300 400', parts: [
+  { group: 'groupBody', id: 'clothes', title: 'Die Kleidung', box: '0 0 300 660', parts: [
     p('der Hut', 'le chapeau', 'الشابو', 75, 62), p('der Schal', "l'écharpe", 'الكاشكول', 225, 45), p('das T-Shirt', 'le t-shirt', 'المريول', 75, 148),
     p('die Jacke', 'la veste', 'الفيستة', 225, 148), p('die Hose', 'le pantalon', 'السروال', 75, 235), p('das Kleid', 'la robe', 'الروبة', 225, 248),
     p('die Schuhe', 'les chaussures', 'الصبّاط', 75, 352), p('die Socken', 'les chaussettes', 'الكلاسط', 225, 350),
+    p('der Pullover', 'le pull', 'السوريّة الصوف (البولّوفار)', 75, 440), p('das Hemd', 'la chemise', 'السوريّة', 225, 440),
+    p('der Rock', 'la jupe', 'الجيب', 75, 515), p('der Mantel', 'le manteau', 'الكبّوط', 225, 515),
+    p('die Mütze', 'le bonnet', 'الكبّوس', 75, 578), p('die Handschuhe', 'les gants', 'القفّازات (ليڨونات)', 225, 578),
+    p('die Stiefel', 'les bottes', 'البوط', 75, 632), p('die Brille', 'les lunettes', 'المرايات', 205, 630),
   ] },
   { group: 'groupWorld', id: 'bike', title: 'Das Fahrrad', box: '0 0 300 240', parts: [
     p('der Sattel', 'la selle', 'السرج', 118, 72), p('der Lenker', 'le guidon', 'القيدون', 196, 66), p('die Klingel', 'la sonnette', 'الناقوس', 228, 50),
@@ -48,10 +54,16 @@ export const TOPICS: Topic[] = [
     p('der Fernseher', 'la télévision', 'التلفزة', 200, 130), p('das Regal', "l'étagère", 'الرفّ', 236, 56), p('das Bild', 'le tableau', 'التصويرة', 80, 60),
     p('die Lampe', 'la lampe', 'الضو', 150, 40), p('der Teppich', 'le tapis', 'الزربية', 215, 240),
   ] },
-  { group: 'groupHome', id: 'kitchen', title: 'Die Küche', box: '0 0 300 260', parts: [
+  { group: 'groupHome', id: 'kitchen', title: 'Die Küche', box: '0 0 300 405', parts: [
     p('der Kühlschrank', 'le réfrigérateur', 'الفريجيدار', 40, 120), p('der Herd', 'la cuisinière', 'الكوزينيار', 112, 134), p('der Backofen', 'le four', 'الفور', 112, 184),
     p('die Spüle', "l'évier", 'اللافابو متاع الكوجينة', 180, 134), p('der Schrank', 'le placard', 'الخزانة', 180, 45), p('der Topf', 'la casserole', 'الطنجرة', 100, 108),
     p('der Tisch', 'la table', 'الطاولة', 253, 178), p('der Stuhl', 'la chaise', 'الكرسي', 232, 224),
+    p('die Mikrowelle', 'le micro-ondes', 'الميكرووند', 45, 300), p('der Wasserkocher', 'la bouilloire', 'غلاّية الماء', 120, 303),
+    p('der Toaster', 'le grille-pain', 'التوستور', 190, 306), p('der Mixer', 'le mixeur', 'الميكسور', 258, 303),
+    p('die Pfanne', 'la poêle', 'المقلى', 35, 350), p('der Teller', "l'assiette", 'الصحن', 120, 352),
+    p('die Tasse', 'la tasse', 'الفنجان', 188, 347), p('das Glas', 'le verre', 'الكاس', 255, 346),
+    p('das Messer', 'le couteau', 'السكّينة', 12, 372), p('die Gabel', 'la fourchette', 'الفرشيطة', 101, 387),
+    p('der Löffel', 'la cuillère', 'المغرفة', 190, 387),
   ] },
   { group: 'groupHome', id: 'bathroom', title: 'Das Badezimmer', box: '0 0 300 260', parts: [
     p('die Badewanne', 'la baignoire', 'البانو', 70, 190), p('die Dusche', 'la douche', 'الدوش', 40, 62), p('das Waschbecken', 'le lavabo', 'اللافابو', 170, 146),
@@ -75,4 +87,28 @@ export const TOPICS: Topic[] = [
     ['das Flugzeug', "l'avion", 'الطيّارة', '✈️'], ['das Schiff', 'le bateau', 'البابور', '🚢'], ['das Fahrrad', 'le vélo', 'البسكلات', '🚲'],
     ['das Motorrad', 'la moto', 'الموتور', '🏍️'], ['der Lastwagen', 'le camion', 'الكميونة', '🚚'], ['der Hubschrauber', "l'hélicoptère", 'المروحية', '🚁'],
   ], 'emoji') },
+  { group: 'groupSchool', id: 'classroom', title: 'Das Klassenzimmer', box: '0 0 300 280', parts: [
+    p('die Tafel', 'le tableau', 'السبّورة', 105, 70), p('die Lehrerin', "l'enseignante", 'المعلّمة', 205, 130), p('die Uhr', "l'horloge", 'المنقالة', 210, 40),
+    p('die Landkarte', 'la carte', 'الخريطة', 260, 60), p('die Tür', 'la porte', 'الباب', 272, 165), p('der Schreibtisch', 'le bureau', 'المكتب متاع المعلّم', 95, 165),
+    p('der Schüler', "l'élève", 'التلميذ', 65, 212), p('die Schulbank', "le pupitre", 'الطاولة متاع التلميذ', 215, 240), p('das Buch', 'le livre', 'الكتاب', 72, 238),
+  ] },
+  { group: 'groupSchool', id: 'supplies', title: 'Die Schulsachen', box: '0 0 300 390', parts: grid([
+    ['das Buch', 'le livre', 'الكتاب', '📘'], ['das Heft', 'le cahier', 'الكرّاسة', '📓'], ['der Kugelschreiber', 'le stylo', 'الستيلو', '🖊️'],
+    ['der Bleistift', 'le crayon', 'قلم الرصاص', '✏️'], ['das Lineal', 'la règle', 'المسطرة', '📏'], ['die Schere', 'les ciseaux', 'المقص', '✂️'],
+    ['der Rucksack', 'le sac à dos', 'الكرطابلة', '🎒'], ['der Computer', "l'ordinateur", 'الأورديناتور', '💻'], ['der Taschenrechner', 'la calculatrice', 'الآلة الحاسبة', '🧮'],
+    ['die Büroklammer', 'le trombone', 'الأتاش', '📎'], ['der Buntstift', 'le crayon de couleur', 'القلم الملوّن', '🖍️'], ['die Brille', 'les lunettes', 'المرايات', '👓'],
+  ], 'emoji') },
+  { group: 'groupSchool', id: 'school', title: 'Die Schule', box: '0 0 300 295', parts: grid([
+    ['das Klassenzimmer', 'la salle de classe', 'القسم', '🏫'], ['die Bibliothek', 'la bibliothèque', 'المكتبة', '📚'], ['der Computerraum', 'la salle informatique', 'قاعة الإعلامية', '🖥️'],
+    ['das Labor', 'le laboratoire', 'المخبر', '🔬'], ['die Turnhalle', 'le gymnase', 'قاعة الرياضة', '🏀'], ['die Mensa', 'la cantine', 'المطعم المدرسي', '🍽️'],
+    ['der Musikraum', 'la salle de musique', 'قاعة الموسيقى', '🎵'], ['der Kunstraum', "la salle d'arts plastiques", 'قاعة الرسم', '🎨'], ['der Schulhof', 'la cour', 'الساحة', '⚽'],
+  ], 'emoji') },
+  { group: 'groupGermany', id: 'states', title: 'Die Bundesländer', box: MAP_BOX, parts: STATE_PINS.map((s) => p(...s)) },
+  { group: 'groupGermany', id: 'places', title: 'Städte und Orte', box: MAP_BOX, parts: PLACE_PINS.map((s) => p(...s)) },
+  { group: 'groupWorld', id: 'seasons', title: 'Die vier Jahreszeiten', box: '0 0 300 300', parts: [
+    p('der Frühling', 'le printemps (März bis Mai)', 'الربيع', 22, 22), p('der Sommer', "l'été (Juni bis August)", 'الصيف', 172, 22),
+    p('der Herbst', "l'automne (September bis November)", 'الخريف', 22, 172), p('der Winter', "l'hiver (Dezember bis Februar)", 'الشتاء', 172, 172),
+    p('die Blume', 'la fleur', 'النوّارة', 64, 112), p('die Sonne', 'le soleil', 'الشمس', 252, 42),
+    p('das Blatt', 'la feuille', 'الورقة', 132, 256), p('der Schneemann', 'le bonhomme de neige', 'راجل الثلج', 222, 238),
+  ] },
 ];

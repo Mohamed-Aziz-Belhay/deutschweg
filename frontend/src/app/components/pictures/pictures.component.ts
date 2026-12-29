@@ -1,6 +1,7 @@
 import { Component, OnDestroy, inject, signal } from '@angular/core';
 import { I18n, T } from '../../core/i18n';
 import { speak } from '../../core/speech';
+import { BORDERS } from './germany.map';
 import { Group, Part, TOPICS, Topic } from './pictures.data';
 
 /** Images légendées : on touche un numéro pour entendre le mot, ou on joue à le retrouver. */
@@ -11,7 +12,8 @@ import { Group, Part, TOPICS, Topic } from './pictures.data';
 })
 export class Pictures implements OnDestroy {
   i18n = inject(I18n);
-  groups: Group[] = ['groupBody', 'groupHome', 'groupWorld'];
+  groups: Group[] = ['groupBody', 'groupHome', 'groupSchool', 'groupGermany', 'groupWorld'];
+  borders = BORDERS;
   topic = signal<Topic>(TOPICS[0]);
   selected = signal<Part | null>(null);
   quiz = signal(false);
